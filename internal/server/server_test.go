@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"diplomat-esta/internal/census"
+	"overseas-japanese-census/internal/census"
 )
 
 func TestDefaultAddr(t *testing.T) {

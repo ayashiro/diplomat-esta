@@ -11,8 +11,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"diplomat-esta/internal/census"
-	"diplomat-esta/internal/server"
+	"overseas-japanese-census/internal/census"
+	"overseas-japanese-census/internal/server"
 )
 
 func main() {

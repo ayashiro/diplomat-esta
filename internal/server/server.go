@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"time"
 
-	"diplomat-esta/internal/census"
+	"overseas-japanese-census/internal/census"
 )
 
 const (
