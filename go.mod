@@ -1,3 +1,3 @@
-module diplomat-esta
+module overseas-japanese-census
 
 go 1.26

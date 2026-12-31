@@ -30,7 +30,7 @@ The `Dockerfile` builds the UI and the server into one image. This command build
 Build and deploys it to the current `gcloud` project:
 
 ```sh
-gcloud run deploy diplomat-esta --source . --region asia-northeast1 --max-instances 1
+gcloud run deploy overseas-japanese-census --source . --region asia-northeast1 --max-instances 1
 ```
 
 `gcloud` asks whether to allow unauthenticated access. Answer yes only if anyone on the internet
