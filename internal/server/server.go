@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"strconv"
 	"time"
 
 	"diplomat-esta/internal/census"
@@ -20,6 +21,24 @@ const (
 	idleTimeout       = 2 * time.Minute
 	shutdownTimeout   = 5 * time.Second
 )
+
+const localAddr = "127.0.0.1:8080"
+
+// DefaultAddr returns the address to listen on for the value of the PORT environment variable.
+// Cloud Run sets PORT and needs the server on all interfaces. Without it, only this machine can connect.
+func DefaultAddr(port string) (string, error) {
+	if port == "" {
+		return localAddr, nil
+	}
+	number, err := strconv.ParseUint(port, 10, 16)
+	if err != nil {
+		return "", fmt.Errorf("parse PORT: %w", err)
+	}
+	if number == 0 {
+		return "", errors.New("parse PORT: must be between 1 and 65535")
+	}
+	return net.JoinHostPort("", port), nil
+}
 
 // NewHandler returns the handler for the API and the built UI in webDir.
 func NewHandler(data *census.Census, webDir string) (http.Handler, error) {

@@ -15,6 +15,31 @@ import (
 	"diplomat-esta/internal/census"
 )
 
+func TestDefaultAddr(t *testing.T) {
+	tests := []struct {
+		port, want string
+		wantErr    bool
+	}{
+		{port: "", want: "127.0.0.1:8080"},
+		{port: "1", want: ":1"},
+		{port: "65535", want: ":65535"},
+		{port: "0", wantErr: true},
+		{port: "65536", wantErr: true},
+		{port: "http", wantErr: true},
+	}
+	for _, tt := range tests {
+		t.Run("port="+tt.port, func(t *testing.T) {
+			got, err := DefaultAddr(tt.port)
+			if (err != nil) != tt.wantErr {
+				t.Fatalf("DefaultAddr() error = %v, wantErr %t", err, tt.wantErr)
+			}
+			if got != tt.want {
+				t.Errorf("DefaultAddr() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
 func newTestHandler(t *testing.T) http.Handler {
 	t.Helper()
 	dir := t.TempDir()
