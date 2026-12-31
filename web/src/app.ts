@@ -51,14 +51,20 @@ export function renderApp(root: HTMLElement, census: Census): void {
   list.append(worldButton);
   const groups = census.regions.map((region) => {
     const items = region.countries.map((area) => ({ name: area.name, button: addButton(area) }));
-    const section = createElement(
-      "section",
+    const total = region.countries.reduce((sum, area) => sum + area.total, 0);
+    const branch = createElement(
+      "details",
       "",
-      createElement("h2", "region", region.name),
-      ...items.map((item) => item.button),
+      createElement(
+        "summary",
+        "region",
+        createElement("span", "", region.name),
+        createElement("span", "number", formatCount(total)),
+      ),
+      createElement("div", "branch", ...items.map((item) => item.button)),
     );
-    list.append(section);
-    return { section, items };
+    list.append(branch);
+    return { branch, items, openBeforeSearch: false };
   });
   list.append(empty);
 
@@ -66,19 +72,27 @@ export function renderApp(root: HTMLElement, census: Census): void {
   search.type = "search";
   search.placeholder = "国・地域名で検索";
   search.setAttribute("aria-label", "国・地域名で検索");
+  let searching = false;
   search.addEventListener("input", () => {
     const query = search.value.trim();
+    const wasSearching = searching;
+    searching = query !== "";
     let matches = 0;
-    for (const { section, items } of groups) {
-      let sectionMatches = 0;
+    for (const group of groups) {
+      const { branch, items } = group;
+      if (!wasSearching) {
+        group.openBeforeSearch = branch.open;
+      }
+      branch.open = searching || group.openBeforeSearch;
+      let branchMatches = 0;
       for (const { name, button } of items) {
         button.hidden = !name.includes(query);
-        sectionMatches += button.hidden ? 0 : 1;
+        branchMatches += button.hidden ? 0 : 1;
       }
-      section.hidden = sectionMatches === 0;
-      matches += sectionMatches;
+      branch.hidden = branchMatches === 0;
+      matches += branchMatches;
     }
-    worldButton.hidden = query !== "";
+    worldButton.hidden = searching;
     empty.hidden = matches > 0;
   });
 

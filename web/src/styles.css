@@ -96,9 +96,46 @@ h3 {
 }
 
 .region {
-  padding: 14px 8px 4px;
-  color: var(--ink-secondary);
-  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.region::-webkit-details-marker {
+  display: none;
+}
+
+.region::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 0 1px;
+  border: solid var(--ink-secondary);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+details[open] > .region::before {
+  transform: rotate(45deg);
+}
+
+.region .number {
+  margin-left: auto;
+}
+
+.region:hover {
+  background: var(--page);
+}
+
+.branch {
+  margin-left: 13px;
+  padding-left: 8px;
+  border-left: 1px solid var(--baseline);
 }
 
 .country {

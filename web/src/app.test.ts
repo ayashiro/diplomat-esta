@@ -115,6 +115,31 @@ describe("renderApp", () => {
   });
 });
 
+describe("country tree", () => {
+  const openRegions = (): boolean[] => [...root.querySelectorAll("details")].map((d) => d.open);
+
+  it("groups countries under collapsed regions with totals", () => {
+    renderApp(root, census);
+    expect([...root.querySelectorAll("summary")].map((s) => [...s.children].map((c) => c.textContent))).toEqual([
+      ["アジア", "2,000"],
+      ["北米", "2,000"],
+    ]);
+    expect(openRegions()).toEqual([false, false]);
+    expect(countryButton("米国").closest("details")?.querySelector("summary")?.textContent).toContain("北米");
+  });
+
+  it("opens regions while searching and restores them afterwards", () => {
+    renderApp(root, census);
+    const first = root.querySelector("details");
+    first?.setAttribute("open", "");
+    search("米");
+    search("米国");
+    expect(openRegions()).toEqual([true, true]);
+    search("");
+    expect(openRegions()).toEqual([true, false]);
+  });
+});
+
 describe("startApp", () => {
   it("renders loaded data", async () => {
     await startApp(root, () => Promise.resolve(census));
