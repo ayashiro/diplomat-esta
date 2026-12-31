@@ -14,6 +14,8 @@ go run ./cmd/server
 ```
 
 Open <http://localhost:8080>. The flags `-addr`, `-data`, and `-web` override the defaults.
+If the `PORT` environment variable is set, the server listens on that port on all interfaces by
+default.
 
 ## Check
 
@@ -21,6 +23,18 @@ Open <http://localhost:8080>. The flags `-addr`, `-data`, and `-web` override th
 go vet ./... && go test -cover ./...
 npm --prefix web test
 ```
+
+## Deploy to Cloud Run
+
+The `Dockerfile` builds the UI and the server into one image. This command builds it with Cloud
+Build and deploys it to the current `gcloud` project:
+
+```sh
+gcloud run deploy diplomat-esta --source . --region asia-northeast1 --max-instances 1
+```
+
+`gcloud` asks whether to allow unauthenticated access. Answer yes only if anyone on the internet
+should be able to open the app. Deploying can incur Google Cloud charges.
 
 ## Data
 

@@ -16,7 +16,12 @@ import (
 )
 
 func main() {
-	addr := flag.String("addr", "127.0.0.1:8080", "address to listen on")
+	defaultAddr, err := server.DefaultAddr(os.Getenv("PORT"))
+	if err != nil {
+		slog.Error("read configuration", "error", err)
+		os.Exit(1)
+	}
+	addr := flag.String("addr", defaultAddr, "address to listen on")
 	dataPath := flag.String("data", "downloads/japanese-foreign-country.xlsx", "survey workbook")
 	webDir := flag.String("web", "web/dist", "directory of the built UI")
 	flag.Parse()
